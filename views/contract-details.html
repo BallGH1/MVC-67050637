@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>รายละเอียดคำสัญญา</title>
+    <style>
+        .container { padding: 20px; border: 1px solid #ddd; max-width: 800px; margin: auto; }
+        .history-item { border-bottom: 1px solid #eee; padding: 10px 0; }
+        .btn-update { background-color: #4CAF50; color: white; padding: 10px; text-decoration: none; }
+        .alert { color: red; border: 1px solid red; padding: 10px; background-color: #ffeeee; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/">&lt; กลับหน้าหลัก</a>
+
+        <h2>รายละเอียดคำสัญญา</h2>
+        <p><strong>เรื่อง:</strong> <%= promise.description %></p>
+        <p><strong>นักการเมือง:</strong> <a href="/politician/<%= politician.id %>"><%= politician.name %></a> (<%= politician.party %>)</p>
+        <p><strong>วันที่ประกาศ:</strong> <%= promise.dateAnnounced %></p>
+        <p><strong>สถานะปัจจุบัน:</strong> <%= promise.status %></p>
+
+        <hr>
+
+        <h3>ประวัติความคืบหน้า</h3>
+        <% if(updates.length === 0) { %>
+            <p>-- ยังไม่มีข้อมูลความคืบหน้า --</p>
+        <% } %>
+
+        <ul>
+            <% updates.forEach(function(u) { %>
+            <li class="history-item">
+                <strong><%= u.updateDate %>:</strong> <%= u.detail %>
+            </li>
+            <% }); %>
+        </ul>
+
+        <br>
+        
+        <% if(promise.status !== 'เงียบหาย') { %>
+            <a href="/update-progress?id=<%= promise.id %>" class="btn-update">
+                + อัปเดตความคืบหน้า
+            </a>
+        <% } else { %>
+            <div class="alert">
+                ⚠ คำสัญญานี้มีสถานะ "เงียบหาย" ไม่สามารถอัปเดตข้อมูลได้
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

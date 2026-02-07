@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>อัปเดตความคืบหน้า</title>
+    <style>
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, textarea, select { width: 100%; padding: 8px; max-width: 400px; }
+    </style>
+</head>
+<body>
+    <h1>แบบฟอร์มอัปเดตความคืบหน้า</h1>
+    
+    <form action="/update-promise" method="POST">
+        <input type="hidden" name="id" value="<%= promise.id %>">
+
+        <div class="form-group">
+            <label>คำสัญญา:</label>
+            <input type="text" value="<%= promise.description %>" disabled>
+        </div>
+
+        <div class="form-group">
+            <label>วันที่อัปเดต:</label>
+            <input type="date" name="date" required>
+        </div>
+
+        <div class="form-group">
+            <label>รายละเอียดความคืบหน้า:</label>
+            <textarea name="detail" rows="5" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>สถานะล่าสุด:</label>
+            <select name="status">
+                <option value="<%= promise.status %>">-- คงสถานะเดิม (<%= promise.status %>) --</option>
+                <option value="ยังไม่เริ่ม">ยังไม่เริ่ม</option>
+                <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
+                <option value="เงียบหาย">เงียบหาย</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <button type="submit">บันทึกข้อมูล</button>
+            <a href="/contract/<%= promise.id %>">ยกเลิก</a>
+        </div>
+    </form>
+</body>
+</html>

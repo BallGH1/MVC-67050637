@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>รายการคำสัญญาทั้งหมด</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .status-ghost { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>รายการคำสัญญาทั้งหมด</h1>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>วันที่ประกาศ</th>
+                <th>คำสัญญา</th>
+                <th>พรรคการเมือง</th>
+                <th>นักการเมือง</th>
+                <th>สถานะ</th>
+                <th>จัดการ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% promises.forEach(function(p) { %>
+            <tr>
+                <td><%= p.dateAnnounced %></td>
+                <td><%= p.description %></td>
+                <td><%= p.party %></td>
+                <td>
+                    <a href="/politician/<%= p.politicianId %>"><%= p.politicianName %></a>
+                </td>
+                <td>
+                    <% if(p.status == 'เงียบหาย') { %>
+                        <span class="status-ghost"><%= p.status %></span>
+                    <% } else { %>
+                        <%= p.status %>
+                    <% } %>
+                </td>
+                <td>
+                    <a href="/contract/<%= p.id %>">ดูรายละเอียด</a>
+                </td>
+            </tr>
+            <% }); %>
+        </tbody>
+    </table>
+     <a href="/logout">&lt; Logout </a>
+</body>
+</html>
